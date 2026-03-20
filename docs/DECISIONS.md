@@ -211,31 +211,8 @@ Why: Renders natively in GitLab (since v10.3). Source-controlled. No export tool
 
 ## 11. What Is Explicitly Out of Scope
 
-These were discussed and ruled out. Do not implement them.
-
 | Feature | Why excluded |
 |---------|-------------|
-| ~~ERC-20 share tokens~~ | ~~ETH-only model is simpler and sufficient~~ — **Revised: ERC-20 tokens are now in scope** |
-| ~~Chainlink / external oracle~~ | ~~On-chain voting chosen instead~~ — **Revised: Chainlink is now in scope for resolution** |
 | Conditional markets | Too complex for the timeline |
 | Mobile app | Web dApp only |
 | Mainnet deployment | Sepolia testnet is sufficient for submission |
-
----
-
-## Open Discussion Points (Before Phase 2 Starts)
-
-Mark each as resolved or deferred when the team has discussed:
-
-- [ ] **Vote quorum / tie-breaking**: What happens if two outcomes are tied in vote count and no Chainlink feed is configured? (e.g. refund all, or first-voted wins)
-- [ ] **b parameter confirmation**: Confirmed per-market b (vs. a fixed global b)?
-- [ ] **LMSR bonus scope**: Confirm LMSR is deferred to Phase 4 and core Phase 2 can use a simpler pricing model (e.g., fixed price or equal share split) as a placeholder.
-- [ ] **Claimed state handling**: Acceptable that resolved markets can have indefinitely unclaimed prizes with no cleanup?
-- [ ] **ERC-20 burn mechanism**: Use `burn(from, amount)` callable only by the market contract, or expose `burnFrom` and rely on the standard `approve` + `burnFrom` flow? Agree before writing `ShareToken.sol`.
-- [ ] **Token naming convention**: What name/symbol scheme for each outcome token? e.g. `MKTID-0`, `MKTID-1`, or something based on the outcome label?
-- [ ] **Chainlink feed selection**: Who picks the feed at market creation — the creator freely, or from a whitelisted set controlled by the contract owner? What happens if the feed returns stale data (check `updatedAt` against a staleness threshold)?
-- [ ] **Oracle-only vs hybrid per market**: Should the contract support markets where Chainlink alone resolves (no vote needed), or is the vote always required as the first layer?
-
----
-
-*Document generated: 2026-03-14. Decisions reflect Phase 1 planning output, revised 2026-03-20 to adopt ERC-20 share tokens and Chainlink oracle resolution. See .planning/ for full planning history.*
