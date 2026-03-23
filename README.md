@@ -1,10 +1,12 @@
 # molteni-algisi
 
-Progetto Blockchain — smart contract Solidity con Hardhat 3 e frontend React + Vite + Tailwind CSS.
+Prediction market su Ethereum — gli utenti possono creare mercati di previsione, acquistare token ERC-20 che rappresentano quote sugli esiti, e ricevere automaticamente le vincite alla risoluzione. Il pricing dinamico utilizza LMSR (Logarithmic Market Scoring Rule). La risoluzione avviene tramite meccanismo ibrido: votazione on-chain + oracle Chainlink.
+
+Costruito con Solidity, Hardhat 3, React + Vite + Tailwind CSS.
 
 ## Requisiti
 
-- [Node.js](https://nodejs.org/) v20 o superiore (testato con v25)
+- [Node.js](https://nodejs.org/) v22 LTS (pinnato via `.nvmrc` — Hardhat non supporta ufficialmente v25)
 - npm v10 o superiore
 
 ---
@@ -14,8 +16,21 @@ Progetto Blockchain — smart contract Solidity con Hardhat 3 e frontend React +
 ```
 molteni-algisi/
 ├── blockchain/   # Smart contract Solidity + Hardhat 3
+├── docs/         # Documentazione architetturale
 └── frontend/     # React + Vite + Tailwind CSS
 ```
+
+---
+
+## Setup iniziale — versione Node.js
+
+Prima di qualsiasi comando Hardhat o npm, esegui dalla root del repo:
+
+```bash
+nvm use   # legge .nvmrc, seleziona Node.js v22
+```
+
+Questo comando deve essere eseguito ogni volta che apri un nuovo terminale alla root del repo, prima di operare su `blockchain/` o `frontend/`.
 
 ---
 
@@ -38,18 +53,21 @@ npx hardhat compile
 npx hardhat test
 ```
 
-oppure separatamente:
+Equivalentemente, da `blockchain/`:
 
 ```bash
-npx hardhat test solidity   # test Solidity (Foundry-style)
-npx hardhat test mocha      # test TypeScript con ethers.js
+npm test   # delega a npx hardhat test
 ```
+
+> **Tip Hardhat 3:** i runner di test possono essere eseguiti separatamente con:
+> ```bash
+> npx hardhat test solidity   # test Solidity (Foundry-style)
+> npx hardhat test mocha      # test TypeScript con ethers.js
+> ```
 
 ### Deploy su rete locale simulata
 
-```bash
-npx hardhat ignition deploy ignition/modules/Counter.ts
-```
+I moduli di deploy verranno aggiunti nella Phase 2 quando i contratti del prediction market saranno pronti.
 
 ### Deploy su Sepolia (testnet)
 
@@ -57,12 +75,6 @@ Imposta la chiave privata del tuo account (deve avere ETH su Sepolia):
 
 ```bash
 npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-```
-
-Poi esegui il deploy:
-
-```bash
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
 ```
 
 > Se preferisci usare un file `.env`, crea `blockchain/.env` con:
@@ -91,6 +103,12 @@ npm run build    # build di produzione in frontend/dist/
 npm run preview  # anteprima della build di produzione
 npm run lint     # controllo ESLint
 ```
+
+---
+
+## Documentazione architetturale
+
+La documentazione di architettura si trova nella cartella `docs/`:
 
 ---
 
