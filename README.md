@@ -32,6 +32,28 @@ nvm use   # legge .nvmrc, seleziona Node.js v22
 
 Questo comando deve essere eseguito ogni volta che apri un nuovo terminale alla root del repo, prima di operare su `blockchain/` o `frontend/`.
 
+### In caso `nvm` non fosse installato (Caso MacOS)
+```bash
+brew install nvm
+mkdir -p ~/.nvm
+
+# Modifica il file zshrc (configurazione terminale)
+nano ~/.zshrc
+
+# Incolla queste righe
+export NVM_DIR="$HOME/.nvm"
+[ -s "/usr/local/opt/nvm/nvm.sh" ] && \. "/usr/local/opt/nvm/nvm.sh"
+[ -s "/usr/local/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/usr/local/opt/nvm/etc/bash_completion.d/nvm"
+
+# Esci e ricarica la configurazione
+source ~/.zshrc
+```
+
+Per verificare che ora sia presente:
+```bash
+nvm --version
+```
+
 ---
 
 ## Setup blockchain
