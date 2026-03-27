@@ -49,11 +49,24 @@ contract MarketContract {
         m.id = uid;
         m.opener = msg.sender;
         m.question = _question;
+
+        // FIXME: da valutare se tenere lo stato aperto ma NON attivo. In caso openMarket andrebbe cancellata
         m.currentState = MarketState.Open;
 
         // Per caricare l'array devo scorrerlo tutto e caricare a 1 a 1
         for (uint i = 0; i < _options.length; i++) {
             m.options.push(_options[i]);
         }
+    }
+
+    function openMarket(uint _id) public {
+        // Vado a prendere il mercato in questione dal mapping
+        Market storage m = markets[_id];
+
+        require(msg.sender == m.opener, "Only the owner of the market can open it");
+        require(m.currentState == MarketState.Open, "Market already active");
+
+        // Attivo il mercato
+        m.currentState = MarketState.Active;
     }
 }
